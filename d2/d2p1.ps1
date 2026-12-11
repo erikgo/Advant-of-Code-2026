@@ -35,7 +35,7 @@ else {
         else {
             
             if ($newCursor -lt $oldCursor) {
-                #When the cursor moves beyond the original six.
+                #When the cursor moves beyond the 6th character.
                 $diff = $oldCursor - $newCursor
                 $distance += $(6 - $diff)
                 $oldCursor = $newCursor
