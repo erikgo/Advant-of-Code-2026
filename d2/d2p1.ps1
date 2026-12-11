@@ -19,9 +19,6 @@ else {
     $pLength = $userInput.length
     $oldCursor = 0
 
-    clear-host
-    
-    
   
     for ($i = 1; $i -le $pLength; $i++) {
       
