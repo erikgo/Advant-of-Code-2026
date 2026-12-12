@@ -3,6 +3,7 @@ Clear-Host
 remove-variable * -ErrorAction SilentlyContinue
 
 $data = "roygbv"
+[string]$unique = ""
 
 
 $program = read-host "Type quit and hit enter to end or enter a program.  A program is a string of letters which will combine "r", "o", "y", "g", "b" "v", in any order you please.  Example: vvvoy `nProgram: "
@@ -23,17 +24,17 @@ break
 
             # Add the first char to $unique
             $unique += $($program[$i - 1])
-            $last = $unique
+            
 
         } else {
 
             # Find the the rest of the unique chars
-            if ($($program[$i - 1] -eq $last)) {
+            if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
 
                 continue
 
             } else {
-                #...
+                $unique += ($($program[$i - 1]))
             }
 
         }
