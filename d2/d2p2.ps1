@@ -32,7 +32,8 @@ break
 
             } else {
 
-                $unique += $($program[$i - 1])
+                $last = $($program[$i - 1])
+                $unique += $last
                 
             }
 
@@ -40,3 +41,5 @@ break
     }
 
 }
+
+write-host "Unique: " $unique
