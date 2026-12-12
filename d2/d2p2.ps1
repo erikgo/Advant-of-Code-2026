@@ -16,7 +16,7 @@ break
 } else {
 
 #Find sequence of six unique characters
-for ($i = 1; $i -le $plength; i++) {
+for ($i = 1; $i -le $plength; $i++) {
     if ($i -eq 1) {
 
         # Add the first char to $unique
@@ -31,7 +31,7 @@ for ($i = 1; $i -le $plength; i++) {
             continue
 
         } else {
-            ...
+            #...
         }
 
     }
