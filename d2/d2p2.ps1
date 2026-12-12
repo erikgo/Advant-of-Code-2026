@@ -17,18 +17,8 @@ break
 
 } else {
 
-
-    #Find sequence of six unique characters
+    #Find sequence of unique characters
     for ($i = 1; $i -le $plength; $i++) {
-        if ($i -eq 1) {
-
-            # Add the first char to $unique
-            $unique += $($program[$i - 1])
-            
-
-        } else {
-
-            # Find the the rest of the unique chars
             if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
 
                 continue
@@ -39,7 +29,5 @@ break
 
         }
     }
-
-}
 
 
