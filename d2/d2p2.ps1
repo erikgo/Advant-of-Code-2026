@@ -19,7 +19,7 @@ break
 
     #Find sequence of unique characters
     for ($i = 1; $i -le $plength; $i++) {
-            if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
+        if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
 
                 continue
 
