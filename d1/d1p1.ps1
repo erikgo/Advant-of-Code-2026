@@ -6,6 +6,7 @@ $filePath = $PSScriptRoot
 
 $inputFile = $filePath + "\d1Input.txt"
 
+#Get-Content always ingests data as strings.
 $d1Input = get-content $inputFile
 
 
@@ -17,7 +18,7 @@ $d1Input |group-object |sort-object -property Count -Descending |select-object -
     } else {
 
         [int]$total *= $_.Name
-        
+
     }
 
 }
