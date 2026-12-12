@@ -16,7 +16,29 @@ break
 
 } else {
 
+
     #Find sequence of six unique characters
-    $unique = $program.ToCharArray() |sort-object -Unique
+    for ($i = 1; $i -le $plength; i++) {
+        if ($i -eq 1) {
+
+            # Add the first char to $unique
+            $unique += $($program[$i - 1])
+            $last = $unique
+
+        } else {
+
+            # Find the the rest of the unique chars
+            if ($($program[$i - 1] -eq $last)) {
+
+                continue
+
+            } else {
+                #...
+            }
+
+        }
+    }
 
 }
+
+
