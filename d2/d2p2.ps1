@@ -15,28 +15,28 @@ break
 
 } else {
 
-#Find sequence of six unique characters
-for ($i = 1; $i -le $pLength; $i++) {
-    if ($i -eq 1) {
+    #Find sequence of six unique characters
+    for ($i = 1; $i -le $pLength; $i++) {
+        if ($i -eq 1) {
 
-        # Add the first char to $unique
-        $unique += $($program[$i - 1])
-        $last = $unique
-
-    } else {
-
-        # Find the the rest of the unique chars
-        if ($($program[$i - 1] -eq $last)) {
-
-            continue
+            # Add the first char to $unique
+            $unique += $($program[$i - 1])
+            $last = $unique
 
         } else {
 
-            $unique += $($program[$i - 1])
-            
-        }
+            # Find the the rest of the unique chars
+            if ($($program[$i - 1] -eq $last)) {
 
+                continue
+
+            } else {
+
+                $unique += $($program[$i - 1])
+                
+            }
+
+        }
     }
-}
 
 }
