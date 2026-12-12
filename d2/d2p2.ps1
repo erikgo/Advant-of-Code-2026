@@ -7,6 +7,7 @@ $program = read-host "Type quit and hit enter to end or enter a program.  A prog
 $pLength = $program.Length
 
 $data = "roygbv"
+$unique = ""
 
 if ($program -eq "quit") {
 
@@ -16,30 +17,30 @@ break
 } else {
 
     #Find sequence of six unique characters
+    $unique = $program.ToCharArray() |sort-object -Unique
+}
+    <#
     for ($i = 1; $i -le $pLength; $i++) {
         if ($i -eq 1) {
 
             # Add the first char to $unique
             $unique += $($program[$i - 1])
-            $last = $unique
-
+            
         } else {
 
             # Find the the rest of the unique chars
-            if ($($program[$i - 1] -eq $last)) {
+            if (($($program[$i - 1]) -in $($unique.ToCharArray()))) {
 
                 continue
 
             } else {
 
-                $last = $($program[$i - 1])
-                $unique += $last
-                
+                $unique += $($program[$i - 1])
+                                
             }
 
         }
     }
 
-}
+} #>
 
-write-host "Unique: " $unique
