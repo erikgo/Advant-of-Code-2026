@@ -12,22 +12,28 @@ $pLength = $program.Length
 
 if ($program -eq "quit") {
 
-Write-Host "Bye!"
-break
+    Write-Host "Bye!"
+    break
 
-} else {
+}
+
+else {
 
     #Find sequence of unique characters
     for ($i = 1; $i -le $plength; $i++) {
         if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
 
-                continue
-
-            } else {
-                $unique += ($($program[$i - 1]))
-            }
+            continue
 
         }
+        else {
+
+            $unique += ($($program[$i - 1]))
+
+        }
+
     }
+
+}
 
 
