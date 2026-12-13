@@ -3,7 +3,8 @@ Clear-Host
 remove-variable * -ErrorAction SilentlyContinue
 
 $data = "roygbv"
-[string]$unique = ""
+
+$startPos = "r"
 
 
 $program = read-host "Type quit and hit enter to end or enter a program.  A program is a string of letters which will combine "r", "o", "y", "g", "b" "v", in any order you please.  Example: vvvoy `nProgram: "
@@ -19,21 +20,29 @@ if ($program -eq "quit") {
 
 else {
 
-    #Find sequence of unique characters
-    for ($i = 1; $i -le $plength; $i++) {
-        if ($($program[$i - 1]) -in ($unique.ToCharArray())) {
+    # Count the occurences of each character.  Group-object sorts in descending order by default.
+    $groups = $program.ToCharArray() |group-object
+    $unique = $program.ToCharArray() |sort-object -Unique
+    $uLength = $unique.Length
+    
+    # Identify the optimal sequence using $unique
+    for ($i = 1; $i -le $uLength; $i++) {
+        
+        if ($i -eq 0) {
+            
+            $seq += $startPos
+            $lastPos = $startPos
 
-            continue
+        } else {
+
+            
 
         }
-        else {
-
-            $unique += ($($program[$i - 1]))
-
-        }
-
     }
 
-}
 
+
+    
+    
+}
 
